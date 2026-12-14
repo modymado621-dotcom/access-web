@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0" />
+  <title>برنامج اقساط باركود النسخة الاساسية - Access Web</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Access Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <button class="btn-chrome mobile-menu-btn" id="btnToggleNav">☰ القائمة</button>
+        <span>برنامج اقساط باركود النسخة الاساسية</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn-chrome" id="btnBarcodeModal" title="مسح الباركود">📷 باركود</button>
+        <button class="btn-chrome" id="btnScaleMode">📱 ملاءمة الشاشة</button>
+        <button class="btn-chrome" id="btnPrint" style="display:none;">🖨️ طباعة</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Access Navigation Pane -->
+      <aside class="nav-pane" id="navPane">
+        <div class="nav-tabs">
+          <button class="nav-tab active" data-kind="forms">النماذج</button>
+          <button class="nav-tab" data-kind="reports">التقارير</button>
+          <button class="nav-tab" data-kind="tables">الجداول</button>
+          <button class="nav-tab" data-kind="queries">الاستعلامات</button>
+        </div>
+        <div class="nav-search">
+          <input type="text" id="navSearchInput" placeholder="بحث في الكائنات..." />
+        </div>
+        <div class="nav-list" id="navList"></div>
+      </aside>
+
+      <!-- Main Access Object Area -->
+      <main class="main-area">
+        <div class="tab-strip">
+          <div id="activeObjectTitle" style="font-weight:bold;">جاري التحميل...</div>
+          <div id="activeObjectMeta" style="font-size:11px; color:#4b5563;"></div>
+        </div>
+
+        <div class="canvas-viewport" id="canvasViewport">
+          <div id="viewContainer"></div>
+        </div>
+
+        <!-- Access Record Navigation Bar -->
+        <div class="record-nav-bar" id="recordNavBar" style="display:none;">
+          <div class="nav-btns">
+            <button id="btnRecFirst" title="السجل الأول">|&lt;</button>
+            <button id="btnRecPrev" title="السجل السابق">&lt;</button>
+            <span id="recCounter" style="padding:0 6px; font-weight:bold;">0 / 0</span>
+            <button id="btnRecNext" title="السجل التالي">&gt;</button>
+            <button id="btnRecLast" title="السجل الأخير">&gt;|</button>
+            <button id="btnRecNew" class="btn-primary-act">+ سجل جديد</button>
+            <button id="btnRecSave" class="btn-primary-act">💾 حفظ</button>
+            <button id="btnRecDelete" class="btn-danger-act">🗑️ حذف</button>
+          </div>
+          <div class="nav-btns">
+            <input type="text" id="recSearchInput" placeholder="بحث في السجلات..." style="padding:3px 6px; border:1px solid #9ca3af; font-size:12px;" />
+            <button id="btnRecSearch">🔍 بحث</button>
+            <button id="btnRecClear">عرض الكل</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Barcode / Alert Modal -->
+  <div id="modalOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:100; align-items:center; justify-content:center; padding:12px;">
+    <div style="background:#fff; border:2px solid #a4373a; border-radius:4px; max-width:520px; width:100%; padding:16px; direction:rtl; box-shadow:0 8px 24px rgba(0,0,0,0.3);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid #e5e7eb; padding-bottom:6px;">
+        <strong id="modalTitle" style="color:#a4373a;">تنبيه</strong>
+        <button id="modalClose" style="border:none; background:#e5e7eb; padding:2px 8px; cursor:pointer;">✕</button>
+      </div>
+      <div id="modalBody" style="font-size:13px; max-height:65vh; overflow:auto;"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
